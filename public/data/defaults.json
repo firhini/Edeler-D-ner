@@ -52,11 +52,11 @@
  },
  "delivery": {
   "enabled": true,
-  "minOrder": 0,
+  "minOrder": 25,
   "lastOrder": "",
   "payment": {
    "cash": true,
-   "card": false
+   "card": true
   },
   "zones": [
    {
@@ -146,9 +146,9 @@
    "Reis"
   ],
   "chili": {
-   "enabled": true,
+   "enabled": false,
    "price": 1.5,
-   "promo": true
+   "promo": false
   },
   "feta": {
    "enabled": true,
