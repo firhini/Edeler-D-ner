@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de" class="no-chili no-chili-promo">
+<html lang="de" class="no-chili no-chili-promo no-delivery">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0b0d">
 <title>Edeler Döner Schwetzingen · Premium Halal Döner, Pizza & Falafel</title>
-<meta name="description" content="Edeler Döner Schwetzingen: 100% Halal Döner, Pizza, Falafel, Yufka & mehr. Online zusammenstellen und in Sekunden per WhatsApp bestellen – zum Abholen oder mit Lieferung.">
+<meta name="description" content="Edeler Döner Schwetzingen: 100% Halal Döner, Pizza, Falafel, Yufka & mehr. Per WhatsApp bestellen und in der Kurfürstenstraße 18 abholen.">
 <meta name="keywords" content="Edeler Döner, Döner Schwetzingen, Halal Döner Schwetzingen, Dürüm, Lahmacun, Pizza Schwetzingen, Falafel, WhatsApp Bestellung, Kurfürstenstraße">
 <meta name="author" content="Edeler Döner Schwetzingen">
 <meta name="robots" content="index, follow">
@@ -1095,9 +1095,9 @@ body:has(#nl-badge-frame) .cfg{top:calc(50% - 40px);max-height:min(calc(100vh - 
       <span class="eyebrow center">Speisekarte</span>
       <h2 class="sec-title">Unsere <span class="gold-text">digitale Karte</span></h2>
     </div>
-    <div class="delivery-note" id="deliveryNote">
-      <span class="dn-ic"><svg class="ic"><use href="#ic-truck"/></svg></span>
-      <div><b id="dnTitle">Wir liefern! 🛵 Bis 5 km 3,00 € · 5–7 km 6,00 €</b><span id="dnText">Schwetzingen, Plankstadt, Oftersheim &amp; Brühl für 3,00 € – Eppelheim, Ketsch &amp; Mannheim-Rheinau für 6,00 €.</span></div>
+    <div class="delivery-note off" id="deliveryNote">
+      <span class="dn-ic"><svg class="ic"><use id="dnIcon" href="#ic-bag"/></svg></span>
+      <div><b id="dnTitle">Abholung im Laden</b><span id="dnText">Kurfürstenstraße 18, Schwetzingen. Wir liefern derzeit nicht.</span></div>
     </div>
   </div>
   <div class="menu-filter">
@@ -1395,7 +1395,6 @@ body:has(#nl-badge-frame) .cfg{top:calc(50% - 40px);max-height:min(calc(100vh - 
   "paymentAccepted":"Cash, Credit Card, Debit Card",
   "address":{"@type":"PostalAddress","streetAddress":"Kurfürstenstraße 18","postalCode":"68723","addressLocality":"Schwetzingen","addressRegion":"Baden-Württemberg","addressCountry":"DE"},
   "menu":"https://edeler-doener.de/#menu",
-  "areaServed":["Schwetzingen","Plankstadt","Oftersheim","Brühl","Eppelheim","Ketsch","Mannheim-Rheinau"],
   "openingHoursSpecification":[
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"21:00"}
   ]
@@ -1575,6 +1574,7 @@ function renderSettingsText(){
   const zones = DELIVERY_ZONES, fees = zones.map(z => z.fee), minFee = fees.length ? Math.min(...fees) : 0;
   const note = $("#deliveryNote");
   note.classList.toggle("off", !DELIVERY_ON);
+  $("#dnIcon").setAttribute("href", DELIVERY_ON ? "#ic-truck" : "#ic-bag");
   if(DELIVERY_ON){
     const extra = [MIN_ORDER_DELIVERY > 0 ? `Mindestbestellwert ${fmt(MIN_ORDER_DELIVERY)}` : "", LAST_DELIVERY ? `Lieferung bis ${LAST_DELIVERY} Uhr` : ""].filter(Boolean).join(" · ");
     const zl = zones.map(z => `${z.label} ${feeTxt(z.fee)}`).join(" · ");
@@ -1587,8 +1587,8 @@ function renderSettingsText(){
     setText("#fc3Price", minFee > 0 ? "ab " + fmt(minFee) : "kostenlos");
     setText("#fulDelSmall", minFee > 0 ? "ab " + fmt(minFee) : "kostenlos");
   } else {
-    setText("#dnTitle", "Lieferung gerade pausiert");
-    setText("#dnText", "Abholung: Kurfürstenstraße 18, Schwetzingen.");
+    setText("#dnTitle", "Abholung im Laden");
+    setText("#dnText", "Kurfürstenstraße 18, Schwetzingen. Wir liefern derzeit nicht.");
   }
   // Extras-Kasten
   const chips = [];
