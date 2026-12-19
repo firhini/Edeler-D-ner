@@ -51,8 +51,8 @@
   }
  },
  "delivery": {
-  "enabled": false,
-  "minOrder": 25,
+  "enabled": true,
+  "minOrder": 20,
   "lastOrder": "",
   "payment": {
    "cash": true,
